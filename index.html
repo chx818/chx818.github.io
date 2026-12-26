@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>墨水屏时钟 · 网页工具导航</title>
+  <style>
+    :root {
+      --bg: #f6f5ef;
+      --card: #ffffff;
+      --ink: #192e28;
+      --muted: #5a6b65;
+      --accent: #ac362a;
+      --teal: #116058;
+      --border: #ddd8cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141816;
+        --card: #1d2320;
+        --ink: #ecf0ec;
+        --muted: #98a6a0;
+        --accent: #e06c5f;
+        --teal: #58b8aa;
+        --border: #2d3732;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 18px 52px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 { margin: 6px 0 8px; font-size: 28px; line-height: 1.25; }
+    .subtitle { margin: 0 0 28px; color: var(--muted); }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .grid { display: grid; gap: 12px; }
+    a.card {
+      display: block;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    a.card.ble:hover { border-color: var(--teal); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card-title { font-size: 17px; font-weight: 600; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.nfc { color: var(--accent); border-color: var(--accent); }
+    .badge.ble { color: var(--teal); border-color: var(--teal); }
+    .card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .card.placeholder {
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: var(--muted);
+    }
+    .card.placeholder p { margin: 4px 0 0; font-size: 13px; }
+    .note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note strong { color: var(--ink); }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--border); }
+    footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">chx818 · E-Paper Clock Tools</div>
+    <h1>墨水屏时钟 · 网页工具导航</h1>
+    <p class="subtitle">各款开源墨水屏时钟的在线配置与校时页面汇总，全部在本地浏览器运行，不上传任何数据。</p>
+
+    <h2>NFC 时钟 · SES-imagotag Vusion 2.2（GU440）</h2>
+    <div class="grid">
+      <a class="card" href="https://chx818.github.io/ses-gu440-clock/web/GU440.html">
+        <div class="card-head">
+          <span class="card-title">GU440 画布版 · 校时与表盘编辑器</span>
+          <span class="badge nfc">Web NFC · 推荐</span>
+        </div>
+        <p>适配 <code>CC2510F32</code>（RFRTx023B）与 <code>EFR32FG22</code>（RFRTx023L）画布版固件，支持 8 种预设表盘、自由底图、2000～2099 离线农历月历与仅校时。</p>
+      </a>
+
+      <a class="card" href="https://chx818.github.io/ses-gu440-clock/web/legacy/">
+        <div class="card-head">
+          <span class="card-title">GU440 经典版 · 旧版便签入口</span>
+          <span class="badge">Web NFC · Legacy</span>
+        </div>
+        <p>适配早期每分钟全刷基线固件（<code>clock.bin</code>），每次写入时间与底部 200×28 便签文字。</p>
+      </a>
+    </div>
+
+    <h2>蓝牙独立时钟 · OpenEink Stack</h2>
+    <div class="grid">
+      <a class="card ble" href="https://chx818.github.io/openeink-stack/releases/web-config/m3-clock.html">
+        <div class="card-head">
+          <span class="card-title">M3 / 智控 蓝牙独立时钟配置页</span>
+          <span class="badge ble">Web Bluetooth</span>
+        </div>
+        <p>适配 OpenEink Stack 蓝牙价签时钟固件（<code>CC2640R2F</code> / <code>TLSR8359</code> / <code>OM6626B</code>），免网关直连校时与更换表盘。</p>
+      </a>
+    </div>
+
+    <h2>更多页面</h2>
+    <div class="grid">
+      <div class="card placeholder">
+        <div class="card-head">
+          <span class="card-title">后续新增时钟 / 工具页面</span>
+          <span class="badge">预留</span>
+        </div>
+        <p>新项目开启 GitHub Pages 后，直接在本页添加一张跳转卡片即可。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>浏览器兼容性：</strong><br>
+      • <strong>Web NFC</strong>（GU440）：请使用 <strong>Android Chrome</strong> 打开；iPhone / iOS 受系统 WebKit 限制暂不支持。<br>
+      • <strong>Web Bluetooth</strong>（OpenEink Stack）：请使用桌面或 Android 的 <strong>Chrome / Edge</strong> 打开。
+    </div>
+
+    <footer>
+      <a href="https://github.com/chx818/ses-gu440-clock">ses-gu440-clock</a>
+      <a href="https://github.com/chx818/openeink-stack">openeink-stack</a>
+      <a href="https://github.com/chx818">GitHub 主页</a>
+    </footer>
+  </main>
+</body>
+</html>
